@@ -36,6 +36,6 @@ python 4_range_fixed.py --self-check
 python 4_range_fixed.py --height-mm 200 --pixels 148
 ```
 
-`4_range_fixed.py` 是单独的简单测距：相机固定在机械臂上，机械臂不动，只估算物体到镜头的距离，并只把 30 cm 以内当作有效结果。物体真实高度要已知，画面本身给不出毫米。
+`4_range_fixed.py` 是单独的简单测距：相机固定在机械臂上，机械臂不动，只估算物体到镜头的距离。距离一律打印，不按 30 cm 截断。脚本顶部的 `PLACEHOLDER_HEIGHT_MM` 是占位高度，后期按实拍物体改。
 
 默认 `MODE=canny`。`1_auto_label.py` 顶部的 HSV 上下限是占位值，拿到实拍后再改。拟合不是 4 个凸顶点时用最小外接矩形兜底，并在终端列入「需重点复核」。
