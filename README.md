@@ -32,6 +32,12 @@ python 2_json_to_yolo.py
 python 3_train_pose.py          # 只打印锁定超参
 python 3_train_pose.py --train  # 复核完数据后再开训
 python check_synthetic_quad.py  # 合成凸四边形，检查 JSON 和点序
+python 4_range_fixed.py --self-check
+python 4_range_fixed.py --height-mm 200 --pixels 148
 ```
+
+`4_range_fixed_maix.py` 放到 MaixVision 里运行。它打开 `camera.Camera(320, 224)`，用占位瓶高估算距离。电脑上没有 `maix` 模块，不要在 PC 上跑这个文件。
+
+`4_range_fixed.py` 是单独的简单测距：相机固定在机械臂上，机械臂不动，只估算物体到镜头的距离。距离一律打印，不按 30 cm 截断。脚本顶部的 `PLACEHOLDER_HEIGHT_MM` 是占位高度，后期按实拍物体改。
 
 默认 `MODE=canny`。`1_auto_label.py` 顶部的 HSV 上下限是占位值，拿到实拍后再改。拟合不是 4 个凸顶点时用最小外接矩形兜底，并在终端列入「需重点复核」。
